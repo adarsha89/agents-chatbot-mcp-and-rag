@@ -1,0 +1,89 @@
+[
+  {
+        "input": "If you receive a defective item, how would you initiate a return or exchange through the ACME Help Centre?",
+        "actual_output": null,
+        "expected_output": "To initiate a return or exchange for a defective item through the ACME Help Centre, follow these steps:\n\n1. Visit the ACME Help Centre portal.\n2. Use your order ID (e.g., `ORD-1`) and email address to start the return or exchange process.\n3. Report the issue within 7 days of delivery, providing photos of the defective product and its outer packaging.\n4. ACME will either send a free replacement or issue a full refund, including the original shipping costs.",
+        "retrieval_context": null,
+        "context": [
+            "# Returns and Exchanges\n\nYou can start a return or exchange within 30 days of your delivery date through the ACME Help Centre portal using your order ID (for example, `ORD-1`) and email address.\n\n## Return shipping labels\n\nPrepaid return shipping labels are provided free of charge for defective, damaged, or incorrectly shipped items. For size exchanges or change-of-mind returns, a $5.99 return label fee is deducted from your refund.\n\n## Exchanges\n\nDirect exchanges are available for items of equal value in a different size or color while stock lasts. Your replacement item ships as soon as the carrier scans your return drop-off package.\n\n## Damaged or defective items\n\nIf your order arrives damaged or defective, report the issue within 7 days of delivery with photos of the product and outer packaging. We will send a free replacement or issue a full refund, including original shipping costs.\n"
+        ],
+        "name": null,
+        "comments": null,
+        "source_file": "kb/returns.md",
+        "tools_called": null,
+        "expected_tools": null,
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Hypothetical"
+            ],
+            "synthetic_input_quality": 0.8,
+            "context_source_files": [
+                "kb/returns.md"
+            ],
+            "used_source_files": []
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "input": "Describe the sequence and conditions for cancelling an order across its lifecycle statuses.",
+        "actual_output": null,
+        "expected_output": "To cancel an order, it must be in the `placed` status. Once an order reaches `shipped` status, cancellation is no longer possible, and the order must go through the return process after delivery. Confirmation of the order ID is required before a cancellation can be finalized, and refunds are processed automatically within 3 to 5 business days after cancellation.",
+        "retrieval_context": null,
+        "context": [
+            "# Orders and Cancellations\n\nOrders move through four lifecycle statuses: `placed`, `shipped`, `delivered`, and `cancelled`. You can check your current order status anytime with your order ID.\n\n## Cancelling an order\n\nAn order can only be cancelled while its status is `placed`, before it has been handed off to the carrier. Once an order is `shipped`, it can no longer be cancelled and must instead go through the standard return process after delivery.\n\n## Confirmation requirement\n\nWhen requesting a cancellation through ACME support or the automated assistant, you will be asked to confirm the order ID before the cancellation is finalized. Cancelled orders are refunded automatically within 3 to 5 business days.\n\n## Order modifications and tracking\n\nShipping addresses and item quantities cannot be changed after an order enters `shipped` status. Tracking links are emailed automatically as soon as the carrier scans the shipment and remain active until delivery.\n"
+        ],
+        "name": null,
+        "comments": null,
+        "source_file": "kb/orders.md",
+        "tools_called": null,
+        "expected_tools": null,
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Reasoning"
+            ],
+            "synthetic_input_quality": 0.8,
+            "context_source_files": [
+                "kb/orders.md"
+            ],
+            "used_source_files": []
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "input": "What is the refund process for unused items in original packaging within 30 days?",
+        "actual_output": null,
+        "expected_output": "For unused items returned within 30 days in their original packaging with all tags and accessories, the refund process involves passing an inspection at our warehouse. Once approved, the refund is issued to your original payment method within 5 to 7 business days.",
+        "retrieval_context": null,
+        "context": [
+            "# Refund policy\n\nRefunds are accepted within 30 days of delivery for unused items in their original packaging with all tags and accessories included. Once a returned item passes inspection at our warehouse, refunds are issued to your original payment method within 5 to 7 business days.\n\n## Eligibility and exceptions\n\nDigital downloads, gift cards, and custom-engraved items are final sale and are not eligible for a refund unless they arrive damaged or defective. Items marked as clearance are eligible for store credit only.\n\n## Partial refunds\n\nIf an item is returned more than 30 days after delivery or shows signs of wear, missing parts, or damaged packaging not caused by carrier transit, a partial refund of up to 50% may be issued at our discretion.\n\n## Shipping\n\nStandard shipping takes 3 to 5 business days within the continental United States and is free on orders over $50 (otherwise a flat $6.99 fee applies). Express shipping takes 1 to 2 business days for a flat $14.99 fee.\n\n## International shipping\n\nInternational orders ship via tracked courier and typically arrive in 7 to 14 business days depending on customs clearance. Customs duties, import taxes, and local brokerage fees are the responsibility of the recipient and are non-refundable.\n"
+        ],
+        "name": null,
+        "comments": null,
+        "source_file": "kb/policy.md",
+        "tools_called": null,
+        "expected_tools": null,
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Concretizing"
+            ],
+            "synthetic_input_quality": 1.0,
+            "context_source_files": [
+                "kb/policy.md"
+            ],
+            "used_source_files": []
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    }
+]

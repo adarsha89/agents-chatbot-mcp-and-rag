@@ -1,0 +1,31 @@
+[
+    {
+        "input": "What is the duration and coverage of the warranty for defects in ACME hardware?",
+        "actual_output": null,
+        "expected_output": "The warranty for ACME hardware covers defects in materials and workmanship for a duration of 1 year from the original delivery date. The warranty does not cover normal wear and tear, accidental damage, water exposure outside stated ratings, or unauthorized repairs. Proof of purchase or an ACME order ID is required for all warranty claims.",
+        "retrieval_context": null,
+        "context": [
+            "# Warranty and Customer Support\n\nAll ACME hardware and physical goods include a 1-year limited manufacturer warranty covering defects in materials and workmanship from the original delivery date.\n\n## Warranty coverage exclusions\n\nThe limited warranty does not cover normal wear and tear, accidental damage, water exposure outside stated ratings, or unauthorized repairs. Proof of purchase or an ACME order ID is required for all warranty claims.\n\n## Support hours and channels\n\nCustomer support is available Monday through Friday from 9:00 AM to 6:00 PM EST via live chat and email (`support@acme.example`). Urgent order issues received outside business hours are prioritized at the start of the next business day.\n"
+        ],
+        "name": null,
+        "comments": null,
+        "source_file": "kb/warranty-and-support.md",
+        "tools_called": null,
+        "expected_tools": null,
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Multi-context"
+            ],
+            "synthetic_input_quality": 0.8,
+            "context_source_files": [
+                "kb/warranty-and-support.md"
+            ],
+            "used_source_files": []
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    }
+]

@@ -1,0 +1,242 @@
+[
+    {
+        "input": "Can I change the shipping address for an order that hasn't shipped yet?",
+        "actual_output": null,
+        "expected_output": "Yes, you can change the shipping address for an order that is still in the `placed` status. Once the order status changes to `shipped`, modifications to the shipping address are no longer possible.",
+        "retrieval_context": null,
+        "context": [
+            "# Orders and Cancellations\n\nOrders move through four lifecycle statuses: `placed`, `shipped`, `delivered`, and `cancelled`. You can check your current order status anytime with your order ID.\n\n## Cancelling an order\n\nAn order can only be cancelled while its status is `placed`, before it has been handed off to the carrier. Once an order is `shipped`, it can no longer be cancelled and must instead go through the standard return process after delivery.\n\n## Confirmation requirement\n\nWhen requesting a cancellation through ACME support or the automated assistant, you will be asked to confirm the order ID before the cancellation is finalized. Cancelled orders are refunded automatically within 3 to 5 business days.\n\n## Order modifications and tracking\n\nShipping addresses and item quantities cannot be changed after an order enters `shipped` status. Tracking links are emailed automatically as soon as the carrier scans the shipment and remain active until delivery.\n"
+        ],
+        "name": null,
+        "comments": null,
+        "source_file": "kb/orders.md",
+        "tools_called": null,
+        "expected_tools": null,
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Constrained"
+            ],
+            "synthetic_input_quality": 0.7,
+            "context_source_files": [
+                "kb/orders.md"
+            ],
+            "used_source_files": [],
+            "context_quality": null
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "input": "Can I cancel a placed order and get a refund within 3-5 business days?",
+        "actual_output": null,
+        "expected_output": "Yes, you can cancel a placed order and will receive a refund within 3 to 5 business days after confirmation of the order ID. Orders can only be cancelled while they are in the `placed` status.",
+        "retrieval_context": null,
+        "context": [
+            "# Orders and Cancellations\n\nOrders move through four lifecycle statuses: `placed`, `shipped`, `delivered`, and `cancelled`. You can check your current order status anytime with your order ID.\n\n## Cancelling an order\n\nAn order can only be cancelled while its status is `placed`, before it has been handed off to the carrier. Once an order is `shipped`, it can no longer be cancelled and must instead go through the standard return process after delivery.\n\n## Confirmation requirement\n\nWhen requesting a cancellation through ACME support or the automated assistant, you will be asked to confirm the order ID before the cancellation is finalized. Cancelled orders are refunded automatically within 3 to 5 business days.\n\n## Order modifications and tracking\n\nShipping addresses and item quantities cannot be changed after an order enters `shipped` status. Tracking links are emailed automatically as soon as the carrier scans the shipment and remain active until delivery.\n"
+        ],
+        "name": null,
+        "comments": null,
+        "source_file": "kb/orders.md",
+        "tools_called": null,
+        "expected_tools": null,
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Concretizing"
+            ],
+            "synthetic_input_quality": 0.8,
+            "context_source_files": [
+                "kb/orders.md"
+            ],
+            "used_source_files": [],
+            "context_quality": null
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "input": "Can I get a refund for a damaged item, or is store credit the only option?",
+        "actual_output": null,
+        "expected_output": "Refunds are accepted for damaged or defective items, not just for unused items. Ensure the item is returned within 30 days of delivery for a full refund.",
+        "retrieval_context": null,
+        "context": [
+            "# Refund policy\n\nRefunds are accepted within 30 days of delivery for unused items in their original packaging with all tags and accessories included. Once a returned item passes inspection at our warehouse, refunds are issued to your original payment method within 5 to 7 business days.\n\n## Eligibility and exceptions\n\nDigital downloads, gift cards, and custom-engraved items are final sale and are not eligible for a refund unless they arrive damaged or defective. Items marked as clearance are eligible for store credit only.\n\n## Partial refunds\n\nIf an item is returned more than 30 days after delivery or shows signs of wear, missing parts, or damaged packaging not caused by carrier transit, a partial refund of up to 50% may be issued at our discretion.\n\n## Shipping\n\nStandard shipping takes 3 to 5 business days within the continental United States and is free on orders over $50 (otherwise a flat $6.99 fee applies). Express shipping takes 1 to 2 business days for a flat $14.99 fee.\n\n## International shipping\n\nInternational orders ship via tracked courier and typically arrive in 7 to 14 business days depending on customs clearance. Customs duties, import taxes, and local brokerage fees are the responsibility of the recipient and are non-refundable.\n"
+        ],
+        "name": null,
+        "comments": null,
+        "source_file": "kb/policy.md",
+        "tools_called": null,
+        "expected_tools": null,
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Comparative"
+            ],
+            "synthetic_input_quality": 1.0,
+            "context_source_files": [
+                "kb/policy.md"
+            ],
+            "used_source_files": [],
+            "context_quality": null
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "input": "If I ordered a custom-engraved item and it doesn’t meet my expectations, can I get a refund?",
+        "actual_output": null,
+        "expected_output": "Custom-engraved items are final sale and not eligible for a refund unless they arrive damaged or defective. Please review the refund policy for more details.",
+        "retrieval_context": null,
+        "context": [
+            "# Refund policy\n\nRefunds are accepted within 30 days of delivery for unused items in their original packaging with all tags and accessories included. Once a returned item passes inspection at our warehouse, refunds are issued to your original payment method within 5 to 7 business days.\n\n## Eligibility and exceptions\n\nDigital downloads, gift cards, and custom-engraved items are final sale and are not eligible for a refund unless they arrive damaged or defective. Items marked as clearance are eligible for store credit only.\n\n## Partial refunds\n\nIf an item is returned more than 30 days after delivery or shows signs of wear, missing parts, or damaged packaging not caused by carrier transit, a partial refund of up to 50% may be issued at our discretion.\n\n## Shipping\n\nStandard shipping takes 3 to 5 business days within the continental United States and is free on orders over $50 (otherwise a flat $6.99 fee applies). Express shipping takes 1 to 2 business days for a flat $14.99 fee.\n\n## International shipping\n\nInternational orders ship via tracked courier and typically arrive in 7 to 14 business days depending on customs clearance. Customs duties, import taxes, and local brokerage fees are the responsibility of the recipient and are non-refundable.\n"
+        ],
+        "name": null,
+        "comments": null,
+        "source_file": "kb/policy.md",
+        "tools_called": null,
+        "expected_tools": null,
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Hypothetical"
+            ],
+            "synthetic_input_quality": 1.0,
+            "context_source_files": [
+                "kb/policy.md"
+            ],
+            "used_source_files": [],
+            "context_quality": null
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "input": "If my item is damaged, what free remedy will ACME provide if I report it within 7 days with photos?",
+        "actual_output": null,
+        "expected_output": "If your item is damaged and you report it within 7 days of delivery along with photos of the product and outer packaging, ACME will provide a free replacement item or issue a full refund, including the original shipping costs.",
+        "retrieval_context": null,
+        "context": [
+            "# Returns and Exchanges\n\nYou can start a return or exchange within 30 days of your delivery date through the ACME Help Centre portal using your order ID (for example, `ORD-1`) and email address.\n\n## Return shipping labels\n\nPrepaid return shipping labels are provided free of charge for defective, damaged, or incorrectly shipped items. For size exchanges or change-of-mind returns, a $5.99 return label fee is deducted from your refund.\n\n## Exchanges\n\nDirect exchanges are available for items of equal value in a different size or color while stock lasts. Your replacement item ships as soon as the carrier scans your return drop-off package.\n\n## Damaged or defective items\n\nIf your order arrives damaged or defective, report the issue within 7 days of delivery with photos of the product and outer packaging. We will send a free replacement or issue a full refund, including original shipping costs.\n"
+        ],
+        "name": null,
+        "comments": null,
+        "source_file": "kb/returns.md",
+        "tools_called": null,
+        "expected_tools": null,
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Hypothetical"
+            ],
+            "synthetic_input_quality": 1.0,
+            "context_source_files": [
+                "kb/returns.md"
+            ],
+            "used_source_files": [],
+            "context_quality": null
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "input": "What fee applies for a size exchange, and when do I lose free return shipping?",
+        "actual_output": null,
+        "expected_output": "For size exchanges or change-of-mind returns, a $5.99 return label fee is deducted from your refund. You lose free return shipping for these types of exchanges and returns if they are initiated more than 30 days after your delivery date.",
+        "retrieval_context": null,
+        "context": [
+            "# Returns and Exchanges\n\nYou can start a return or exchange within 30 days of your delivery date through the ACME Help Centre portal using your order ID (for example, `ORD-1`) and email address.\n\n## Return shipping labels\n\nPrepaid return shipping labels are provided free of charge for defective, damaged, or incorrectly shipped items. For size exchanges or change-of-mind returns, a $5.99 return label fee is deducted from your refund.\n\n## Exchanges\n\nDirect exchanges are available for items of equal value in a different size or color while stock lasts. Your replacement item ships as soon as the carrier scans your return drop-off package.\n\n## Damaged or defective items\n\nIf your order arrives damaged or defective, report the issue within 7 days of delivery with photos of the product and outer packaging. We will send a free replacement or issue a full refund, including original shipping costs.\n"
+        ],
+        "name": null,
+        "comments": null,
+        "source_file": "kb/returns.md",
+        "tools_called": null,
+        "expected_tools": null,
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Reasoning"
+            ],
+            "synthetic_input_quality": 0.7,
+            "context_source_files": [
+                "kb/returns.md"
+            ],
+            "used_source_files": [],
+            "context_quality": null
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "input": "What do I need to do to start a warranty claim if my ACME product is defective?",
+        "actual_output": null,
+        "expected_output": "To start a warranty claim for a defective ACME product, you need to provide proof of purchase or an ACME order ID. Contact customer support via live chat or email at `support@acme.example` during business hours (Monday to Friday, 9:00 AM to 6:00 PM EST) to initiate the process.",
+        "retrieval_context": null,
+        "context": [
+            "# Warranty and Customer Support\n\nAll ACME hardware and physical goods include a 1-year limited manufacturer warranty covering defects in materials and workmanship from the original delivery date.\n\n## Warranty coverage exclusions\n\nThe limited warranty does not cover normal wear and tear, accidental damage, water exposure outside stated ratings, or unauthorized repairs. Proof of purchase or an ACME order ID is required for all warranty claims.\n\n## Support hours and channels\n\nCustomer support is available Monday through Friday from 9:00 AM to 6:00 PM EST via live chat and email (`support@acme.example`). Urgent order issues received outside business hours are prioritized at the start of the next business day.\n"
+        ],
+        "name": null,
+        "comments": null,
+        "source_file": "kb/warranty-and-support.md",
+        "tools_called": null,
+        "expected_tools": null,
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Hypothetical"
+            ],
+            "synthetic_input_quality": 0.8,
+            "context_source_files": [
+                "kb/warranty-and-support.md"
+            ],
+            "used_source_files": [],
+            "context_quality": null
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "input": "What is ACME's warranty coverage for water damage?",
+        "actual_output": null,
+        "expected_output": "ACME's 1-year limited manufacturer warranty does not cover water damage unless it falls within the stated ratings for water exposure. Proof of purchase or an ACME order ID is required for any warranty claims.",
+        "retrieval_context": null,
+        "context": [
+            "# Warranty and Customer Support\n\nAll ACME hardware and physical goods include a 1-year limited manufacturer warranty covering defects in materials and workmanship from the original delivery date.\n\n## Warranty coverage exclusions\n\nThe limited warranty does not cover normal wear and tear, accidental damage, water exposure outside stated ratings, or unauthorized repairs. Proof of purchase or an ACME order ID is required for all warranty claims.\n\n## Support hours and channels\n\nCustomer support is available Monday through Friday from 9:00 AM to 6:00 PM EST via live chat and email (`support@acme.example`). Urgent order issues received outside business hours are prioritized at the start of the next business day.\n"
+        ],
+        "name": null,
+        "comments": null,
+        "source_file": "kb/warranty-and-support.md",
+        "tools_called": null,
+        "expected_tools": null,
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "evolutions": [
+                "In-Breadth"
+            ],
+            "synthetic_input_quality": 0.8,
+            "context_source_files": [
+                "kb/warranty-and-support.md"
+            ],
+            "used_source_files": [],
+            "context_quality": null
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    }
+]

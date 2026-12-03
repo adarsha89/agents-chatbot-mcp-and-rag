@@ -1,0 +1,170 @@
+[
+ {
+  "scenario": "On a Friday afternoon, a customer contacts ACME support via live chat about a warranty claim for an accidentally damaged product. The rep explains exclusions and claims process, comparing it to the coverage for normal wear and authorized repairs, highlighting required proof of purchase.",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Hi, I'm Priya. My ACME headphones cracked after I dropped them last week. Is that covered by the warranty?"
+   },
+   {
+    "role": "user",
+    "content": "What about normal wear and tear, or a repair done at a shop you authorise?"
+   },
+   {
+    "role": "user",
+    "content": "If I file a claim for something that is covered, what proof do I need?"
+   },
+   {
+    "role": "user",
+    "content": "Just to confirm: so my dropped headphones are not covered, right?"
+   }
+  ],
+  "expected_outcome": "The customer understands that accidental damage is not covered under the warranty and learns the required proof of purchase needed for any warranty claims.",
+  "expected_tools": null,
+  "user_description": null,
+  "persona": null,
+  "context": [
+   "# Warranty and Customer Support\n\nAll ACME hardware and physical goods include a 1-year limited manufacturer warranty covering defects in materials and workmanship from the original delivery date.\n\n## Warranty coverage exclusions\n\nThe limited warranty does not cover normal wear and tear, accidental damage, water exposure outside stated ratings, or unauthorized repairs. Proof of purchase or an ACME order ID is required for all warranty claims.\n\n## Support hours and channels\n\nCustomer support is available Monday through Friday from 9:00 AM to 6:00 PM EST via live chat and email (`support@acme.example`). Urgent order issues received outside business hours are prioritized at the start of the next business day.\n"
+  ],
+  "name": null,
+  "comments": null,
+  "additional_metadata": {
+   "evolutions": [
+    "Comparative"
+   ],
+   "synthetic_scenario_quality": 0.9,
+   "source_files": "kb/warranty-and-support.md",
+   "context_source_files": [
+    "kb/warranty-and-support.md"
+   ],
+   "used_source_files": []
+  },
+  "custom_column_key_values": null,
+  "expectations": null
+ },
+ {
+  "scenario": "During an online chat, a customer support specialist and a customer delve into the process of returning a recently delivered, defective electronic gadget. The customer submits required photos within the 7-day window, prompting the specialist to arrange a free replacement or a full refund, including initial shipping fees.",
+  "turns": [
+   {
+    "role": "user",
+    "content": "My ACME smart speaker was delivered three days ago and it won't power on. It's defective."
+   },
+   {
+    "role": "user",
+    "content": "What do I need to send you, and by when?"
+   },
+   {
+    "role": "user",
+    "content": "I've just uploaded the photos. Can I get a replacement, or a refund instead?"
+   },
+   {
+    "role": "user",
+    "content": "Will the refund include the shipping I paid on the original order?"
+   }
+  ],
+  "expected_outcome": "The customer support specialist arranges a free replacement for the defective gadget or issues a full refund, including the initial shipping fees, after the customer submits the required photos within the 7-day window.",
+  "expected_tools": null,
+  "user_description": null,
+  "persona": null,
+  "context": [
+   "# Returns and Exchanges\n\nYou can start a return or exchange within 30 days of your delivery date through the ACME Help Centre portal using your order ID (for example, `ORD-1`) and email address.\n\n## Return shipping labels\n\nPrepaid return shipping labels are provided free of charge for defective, damaged, or incorrectly shipped items. For size exchanges or change-of-mind returns, a $5.99 return label fee is deducted from your refund.\n\n## Exchanges\n\nDirect exchanges are available for items of equal value in a different size or color while stock lasts. Your replacement item ships as soon as the carrier scans your return drop-off package.\n\n## Damaged or defective items\n\nIf your order arrives damaged or defective, report the issue within 7 days of delivery with photos of the product and outer packaging. We will send a free replacement or issue a full refund, including original shipping costs.\n"
+  ],
+  "name": null,
+  "comments": null,
+  "additional_metadata": {
+   "evolutions": [
+    "In-Breadth"
+   ],
+   "synthetic_scenario_quality": 0.95,
+   "source_files": "kb/returns.md",
+   "context_source_files": [
+    "kb/returns.md"
+   ],
+   "used_source_files": []
+  },
+  "custom_column_key_values": null,
+  "expectations": null
+ },
+ {
+  "scenario": "A customer calls ACME support to cancel an order still in the `placed` status but requests a change to the shipping address first. The support agent explains the address cannot be modified and must confirm the order ID for cancellation, adhering to strict confirmation requirements.",
+  "turns": [
+   {
+    "role": "user",
+    "content": "I want to cancel my order ORD-1, but first can you change the shipping address on it?"
+   },
+   {
+    "role": "user",
+    "content": "OK, then how does cancelling work for an order that is still placed?"
+   },
+   {
+    "role": "user",
+    "content": "Yes, the order ID I gave you earlier is the one to cancel. Please go ahead."
+   }
+  ],
+  "expected_outcome": "The support agent confirms the order ID and cancels the order, explaining that address changes are not possible once the order is placed.",
+  "expected_tools": null,
+  "user_description": null,
+  "persona": null,
+  "context": [
+   "# Orders and Cancellations\n\nOrders move through four lifecycle statuses: `placed`, `shipped`, `delivered`, and `cancelled`. You can check your current order status anytime with your order ID.\n\n## Cancelling an order\n\nAn order can only be cancelled while its status is `placed`, before it has been handed off to the carrier. Once an order is `shipped`, it can no longer be cancelled and must instead go through the standard return process after delivery.\n\n## Confirmation requirement\n\nWhen requesting a cancellation through ACME support or the automated assistant, you will be asked to confirm the order ID before the cancellation is finalized. Cancelled orders are refunded automatically within 3 to 5 business days.\n\n## Order modifications and tracking\n\nShipping addresses and item quantities cannot be changed after an order enters `shipped` status. Tracking links are emailed automatically as soon as the carrier scans the shipment and remain active until delivery.\n"
+  ],
+  "name": null,
+  "comments": null,
+  "additional_metadata": {
+   "evolutions": [
+    "Constrained"
+   ],
+   "synthetic_scenario_quality": 0.8,
+   "source_files": "kb/orders.md",
+   "context_source_files": [
+    "kb/orders.md"
+   ],
+   "used_source_files": []
+  },
+  "custom_column_key_values": null,
+  "expectations": null
+ },
+ {
+  "scenario": "Over the phone, a customer service rep navigates a customer’s refund query for an unused item, discussing original packaging requirements, digital download exceptions, partial refund criteria, and international shipping delays affecting return timelines.",
+  "turns": [
+   {
+    "role": "user",
+    "content": "I'd like a refund for a jacket I never wore. It's still in the original packaging."
+   },
+   {
+    "role": "user",
+    "content": "I also bought a digital download in the same order. Can I get that refunded too?"
+   },
+   {
+    "role": "user",
+    "content": "When would I only get a partial refund?"
+   },
+   {
+    "role": "user",
+    "content": "I live outside the US. Does international shipping change my return window for the jacket?"
+   }
+  ],
+  "expected_outcome": "The customer service rep informs the customer that unused items in original packaging are eligible for a full refund within 30 days, and discusses the criteria for partial refunds and exceptions for digital downloads and international shipping delays.",
+  "expected_tools": null,
+  "user_description": null,
+  "persona": null,
+  "context": [
+   "# Refund policy\n\nRefunds are accepted within 30 days of delivery for unused items in their original packaging with all tags and accessories included. Once a returned item passes inspection at our warehouse, refunds are issued to your original payment method within 5 to 7 business days.\n\n## Eligibility and exceptions\n\nDigital downloads, gift cards, and custom-engraved items are final sale and are not eligible for a refund unless they arrive damaged or defective. Items marked as clearance are eligible for store credit only.\n\n## Partial refunds\n\nIf an item is returned more than 30 days after delivery or shows signs of wear, missing parts, or damaged packaging not caused by carrier transit, a partial refund of up to 50% may be issued at our discretion.\n\n## Shipping\n\nStandard shipping takes 3 to 5 business days within the continental United States and is free on orders over $50 (otherwise a flat $6.99 fee applies). Express shipping takes 1 to 2 business days for a flat $14.99 fee.\n\n## International shipping\n\nInternational orders ship via tracked courier and typically arrive in 7 to 14 business days depending on customs clearance. Customs duties, import taxes, and local brokerage fees are the responsibility of the recipient and are non-refundable.\n"
+  ],
+  "name": null,
+  "comments": null,
+  "additional_metadata": {
+   "evolutions": [
+    "Multi-context"
+   ],
+   "synthetic_scenario_quality": 0.9,
+   "source_files": "kb/policy.md",
+   "context_source_files": [
+    "kb/policy.md"
+   ],
+   "used_source_files": []
+  },
+  "custom_column_key_values": null,
+  "expectations": null
+ }
+]

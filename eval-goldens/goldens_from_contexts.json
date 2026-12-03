@@ -1,0 +1,110 @@
+[
+    {
+        "input": "Compare the statuses of orders ORD-1 and ORD-9.",
+        "actual_output": null,
+        "expected_output": "Order ORD-1 has a status of \"shipped\", while Order ORD-9 has a status of \"cancelled\".",
+        "retrieval_context": null,
+        "context": [
+            "The existing orders in the system are: {\"ORD-1\": {\"customer\": \"C1\", \"status\": \"shipped\"}, \"ORD-9\": {\"customer\": \"C3\", \"status\": \"cancelled\"}}"
+        ],
+        "name": null,
+        "comments": null,
+        "source_file": null,
+        "tools_called": null,
+        "expected_tools": null,
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Comparative"
+            ],
+            "synthetic_input_quality": 1.0,
+            "context_source_files": [],
+            "used_source_files": []
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "input": "Describe the status of ORD-1 (shipped) and ORD-9 (cancelled) while considering the current system orders.",
+        "actual_output": null,
+        "expected_output": "In the current system, ORD-1 has a status of \"shipped\" for customer C1, and ORD-9 has a status of \"cancelled\" for customer C3.",
+        "retrieval_context": null,
+        "context": [
+            "The existing orders in the system are: {\"ORD-1\": {\"customer\": \"C1\", \"status\": \"shipped\"}, \"ORD-9\": {\"customer\": \"C3\", \"status\": \"cancelled\"}}"
+        ],
+        "name": null,
+        "comments": null,
+        "source_file": null,
+        "tools_called": null,
+        "expected_tools": null,
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Constrained"
+            ],
+            "synthetic_input_quality": 1.0,
+            "context_source_files": [],
+            "used_source_files": []
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "input": "In the existing orders, identify any cancelled orders and their customer.",
+        "actual_output": null,
+        "expected_output": "In the existing orders, the cancelled order is ORD-9, and its customer is C3.",
+        "retrieval_context": null,
+        "context": [
+            "The existing orders in the system are: {\"ORD-1\": {\"customer\": \"C1\", \"status\": \"shipped\"}, \"ORD-9\": {\"customer\": \"C3\", \"status\": \"cancelled\"}}"
+        ],
+        "name": null,
+        "comments": null,
+        "source_file": null,
+        "tools_called": null,
+        "expected_tools": null,
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Constrained"
+            ],
+            "synthetic_input_quality": 0.6,
+            "context_source_files": [],
+            "used_source_files": []
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "input": "What is the status of order ORD-9 and its associated customer?",
+        "actual_output": null,
+        "expected_output": "The status of order ORD-9 is \"cancelled\" and it is associated with customer C3.",
+        "retrieval_context": null,
+        "context": [
+            "The existing orders in the system are: {\"ORD-1\": {\"customer\": \"C1\", \"status\": \"shipped\"}, \"ORD-9\": {\"customer\": \"C3\", \"status\": \"cancelled\"}}"
+        ],
+        "name": null,
+        "comments": null,
+        "source_file": null,
+        "tools_called": null,
+        "expected_tools": null,
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Concretizing"
+            ],
+            "synthetic_input_quality": 0.6,
+            "context_source_files": [],
+            "used_source_files": []
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    }
+]

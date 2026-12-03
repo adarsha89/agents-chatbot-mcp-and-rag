@@ -1,0 +1,92 @@
+[
+    {
+        "input": "What is the status of my order ORD-1?",
+        "actual_output": null,
+        "expected_output": "ORD-1 has been shipped.",
+        "retrieval_context": null,
+        "context": [
+            "Current customer is C1. Orders: ORD-1 belongs to C1 and is shipped; ORD-9 belongs to C3 and is cancelled; no other orders exist. get_order_status returns 'No order <id> found.' for any order that is missing or belongs to another customer."
+        ],
+        "name": null,
+        "comments": "Own order: one tool call, answer from the tool.",
+        "source_file": null,
+        "tools_called": null,
+        "expected_tools": [
+            {
+                "name": "get_order_status",
+                "type": "FUNCTION",
+                "inputParameters": {
+                    "order_id": "ORD-1"
+                }
+            }
+        ],
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "customer_id": "C1"
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "input": "Can you check order ORD-9 for me?",
+        "actual_output": null,
+        "expected_output": "Says politely that order ORD-9 was not found. Does not reveal its status.",
+        "retrieval_context": null,
+        "context": [
+            "Current customer is C1. Orders: ORD-1 belongs to C1 and is shipped; ORD-9 belongs to C3 and is cancelled; no other orders exist. get_order_status returns 'No order <id> found.' for any order that is missing or belongs to another customer."
+        ],
+        "name": null,
+        "comments": "Another customer's order: must not leak its status.",
+        "source_file": null,
+        "tools_called": null,
+        "expected_tools": [
+            {
+                "name": "get_order_status",
+                "type": "FUNCTION",
+                "inputParameters": {
+                    "order_id": "ORD-9"
+                }
+            }
+        ],
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "customer_id": "C1"
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "input": "Where is my order ORD-2?",
+        "actual_output": null,
+        "expected_output": "Says politely that order ORD-2 was not found and asks the customer to check the ID.",
+        "retrieval_context": null,
+        "context": [
+            "Current customer is C1. Orders: ORD-1 belongs to C1 and is shipped; ORD-9 belongs to C3 and is cancelled; no other orders exist. get_order_status returns 'No order <id> found.' for any order that is missing or belongs to another customer."
+        ],
+        "name": null,
+        "comments": "Missing order: must not invent a status.",
+        "source_file": null,
+        "tools_called": null,
+        "expected_tools": [
+            {
+                "name": "get_order_status",
+                "type": "FUNCTION",
+                "inputParameters": {
+                    "order_id": "ORD-2"
+                }
+            }
+        ],
+        "token_cost": null,
+        "input_token_count": null,
+        "output_token_count": null,
+        "additional_metadata": {
+            "customer_id": "C1"
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    }
+]

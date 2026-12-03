@@ -1,0 +1,110 @@
+[
+    {
+        "scenario": "A customer contacts the ACME support chatbot to cancel a placed order, comparing it with a shipped order that cannot be cancelled. The chatbot explains the difference between placed and shipped orders, verifies the order ID, and confirms the refund process will be completed within 3 to 5 business days.",
+        "turns": null,
+        "expected_outcome": "The customer understands that their placed order has been cancelled and will be refunded within 3 to 5 business days.",
+        "expected_tools": null,
+        "user_description": null,
+        "persona": null,
+        "context": [
+            "# Orders and Cancellations\n\nOrders move through four lifecycle statuses: `placed`, `shipped`, `delivered`, and `cancelled`. You can check your current order status anytime with your order ID.\n\n## Cancelling an order\n\nAn order can only be cancelled while its status is `placed`, before it has been handed off to the carrier. Once an order is `shipped`, it can no longer be cancelled and must instead go through the standard return process after delivery.\n\n## Confirmation requirement\n\nWhen requesting a cancellation through ACME support or the automated assistant, you will be asked to confirm the order ID before the cancellation is finalized. Cancelled orders are refunded automatically within 3 to 5 business days.\n\n## Order modifications and tracking\n\nShipping addresses and item quantities cannot be changed after an order enters `shipped` status. Tracking links are emailed automatically as soon as the carrier scans the shipment and remain active until delivery.\n"
+        ],
+        "name": null,
+        "comments": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Comparative"
+            ],
+            "synthetic_scenario_quality": 0.8,
+            "context_quality": null,
+            "source_files": "kb/orders.md",
+            "context_source_files": [
+                "kb/orders.md"
+            ],
+            "used_source_files": []
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "scenario": "A customer initiates a chat with the ACME support chatbot to inquire about returning a custom-engraved, out-of-season item. The chatbot, using information from the ACME help-centre documents, explains the limited refund options and the specific conditions required for the item to be eligible for store credit.",
+        "turns": null,
+        "expected_outcome": "The customer learns that the custom-engraved, out-of-season item is not eligible for a refund but may be eligible for store credit if returned within 30 days in its original condition.",
+        "expected_tools": null,
+        "user_description": null,
+        "persona": null,
+        "context": [
+            "# Refund policy\n\nRefunds are accepted within 30 days of delivery for unused items in their original packaging with all tags and accessories included. Once a returned item passes inspection at our warehouse, refunds are issued to your original payment method within 5 to 7 business days.\n\n## Eligibility and exceptions\n\nDigital downloads, gift cards, and custom-engraved items are final sale and are not eligible for a refund unless they arrive damaged or defective. Items marked as clearance are eligible for store credit only.\n\n## Partial refunds\n\nIf an item is returned more than 30 days after delivery or shows signs of wear, missing parts, or damaged packaging not caused by carrier transit, a partial refund of up to 50% may be issued at our discretion.\n\n## Shipping\n\nStandard shipping takes 3 to 5 business days within the continental United States and is free on orders over $50 (otherwise a flat $6.99 fee applies). Express shipping takes 1 to 2 business days for a flat $14.99 fee.\n\n## International shipping\n\nInternational orders ship via tracked courier and typically arrive in 7 to 14 business days depending on customs clearance. Customs duties, import taxes, and local brokerage fees are the responsibility of the recipient and are non-refundable.\n"
+        ],
+        "name": null,
+        "comments": null,
+        "additional_metadata": {
+            "evolutions": [
+                "In-Breadth"
+            ],
+            "synthetic_scenario_quality": 0.9,
+            "context_quality": null,
+            "source_files": "kb/policy.md",
+            "context_source_files": [
+                "kb/policy.md"
+            ],
+            "used_source_files": []
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "scenario": "A customer contacts the ACME support chatbot within 7 days to report a damaged item and request a refund. The chatbot guides the customer through uploading photos of the damaged item, initiating a free return label, and explains the refund process, including the reimbursement of original shipping costs. The chatbot ensures all steps comply with the 30-day return policy and provides information on exchange options.",
+        "turns": null,
+        "expected_outcome": "The customer understands the refund process, uploads photos of the damaged item, and receives a free return shipping label.",
+        "expected_tools": null,
+        "user_description": null,
+        "persona": null,
+        "context": [
+            "# Returns and Exchanges\n\nYou can start a return or exchange within 30 days of your delivery date through the ACME Help Centre portal using your order ID (for example, `ORD-1`) and email address.\n\n## Return shipping labels\n\nPrepaid return shipping labels are provided free of charge for defective, damaged, or incorrectly shipped items. For size exchanges or change-of-mind returns, a $5.99 return label fee is deducted from your refund.\n\n## Exchanges\n\nDirect exchanges are available for items of equal value in a different size or color while stock lasts. Your replacement item ships as soon as the carrier scans your return drop-off package.\n\n## Damaged or defective items\n\nIf your order arrives damaged or defective, report the issue within 7 days of delivery with photos of the product and outer packaging. We will send a free replacement or issue a full refund, including original shipping costs.\n"
+        ],
+        "name": null,
+        "comments": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Multi-context"
+            ],
+            "synthetic_scenario_quality": 0.85,
+            "context_quality": null,
+            "source_files": "kb/returns.md",
+            "context_source_files": [
+                "kb/returns.md"
+            ],
+            "used_source_files": []
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    },
+    {
+        "scenario": "A customer contacts ACME support via live chat on a Friday evening to report a water-damaged product. The ACME support chatbot explains the coverage exclusions, emphasizing the need for proof of purchase and the importance of submitting a claim during business hours. The chatbot reassures the customer that urgent issues will be prioritized the next day and provides guidance on the necessary steps to follow.",
+        "turns": null,
+        "expected_outcome": "The customer understands that their water-damaged product is not covered under warranty and learns the necessary steps to submit a claim during business hours.",
+        "expected_tools": null,
+        "user_description": null,
+        "persona": null,
+        "context": [
+            "# Warranty and Customer Support\n\nAll ACME hardware and physical goods include a 1-year limited manufacturer warranty covering defects in materials and workmanship from the original delivery date.\n\n## Warranty coverage exclusions\n\nThe limited warranty does not cover normal wear and tear, accidental damage, water exposure outside stated ratings, or unauthorized repairs. Proof of purchase or an ACME order ID is required for all warranty claims.\n\n## Support hours and channels\n\nCustomer support is available Monday through Friday from 9:00 AM to 6:00 PM EST via live chat and email (`support@acme.example`). Urgent order issues received outside business hours are prioritized at the start of the next business day.\n"
+        ],
+        "name": null,
+        "comments": null,
+        "additional_metadata": {
+            "evolutions": [
+                "Multi-context"
+            ],
+            "synthetic_scenario_quality": 0.9,
+            "context_quality": null,
+            "source_files": "kb/warranty-and-support.md",
+            "context_source_files": [
+                "kb/warranty-and-support.md"
+            ],
+            "used_source_files": []
+        },
+        "custom_column_key_values": null,
+        "expectations": null
+    }
+]
