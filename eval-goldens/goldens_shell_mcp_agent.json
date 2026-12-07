@@ -1,0 +1,83 @@
+[
+  {
+    "id": "framework-and-language",
+    "input": "Which test automation framework and programming language does the automation repo use? This is a read-only question: only read files to answer, do not create, edit or delete anything.",
+    "expected_output": "The repo uses Playwright Test (@playwright/test) with TypeScript, for UI and API tests.",
+    "context": [
+      "package.json declares @playwright/test as the test runner and the scripts run `playwright test`.",
+      "README.md: A Playwright + TypeScript test automation framework covering UI and API testing, built around typed fixtures, page objects, and API clients."
+    ],
+    "must_mention": [["playwright"], ["typescript"]]
+  },
+  {
+    "id": "framework-layers",
+    "input": "Describe the layers of the automation framework in the automation repo and which folder holds each layer. This is a read-only question: only read files to answer, do not create, edit or delete anything.",
+    "expected_output": "Specs (tests/ui, tests/api) only orchestrate and use the fixtures layer (fixtures/), which builds page objects (pages/) and API clients (api/clients) on top of the API helpers (api/helpers), shared config (config/env.ts) and utils (utils/). Test data lives in data/ (Faker builders and static data).",
+    "context": [
+      "README Architecture: Specs orchestrate only: they use the fixtures layer, which builds page objects and API clients on top of the API helpers, shared config and utils.",
+      "README Project structure: api/clients (typed API clients), api/helpers (auth, request-building, response-assertion helpers), config/env.ts (environment variables, Zod-validated), data/builders (Faker-backed builders), data/saucedemo and data/framework (static data), fixtures/index.ts (custom Playwright fixtures) and fixtures/shared-browser, pages/base.page.ts and pages/saucedemo (page objects), tests/setup, tests/ui, tests/api (specs), utils/ (browser-state, network, url, logger helpers)."
+    ],
+    "must_mention": [["fixture"], ["page object", "pages/"], ["api client", "api/clients"]]
+  },
+  {
+    "id": "saucedemo-page-objects",
+    "input": "Which page objects exist for SauceDemo in the automation repo? This is a read-only question: only read files to answer, do not create, edit or delete anything.",
+    "expected_output": "Three SauceDemo page objects in pages/saucedemo: login (login.page.ts), inventory (inventory.page.ts) and cart (cart.page.ts), built on pages/base.page.ts.",
+    "context": [
+      "pages/saucedemo contains exactly cart.page.ts, inventory.page.ts and login.page.ts.",
+      "pages/base.page.ts is the base page object."
+    ],
+    "must_mention": [["login"], ["inventory"], ["cart"]]
+  },
+  {
+    "id": "environment-config",
+    "input": "How does the automation repo load and validate its environment configuration? This is a read-only question: only read files to answer, do not create, edit or delete anything.",
+    "expected_output": "config/env.ts is the single source of truth for environment variables; it validates them with a Zod schema (z.object) and exports a typed env object.",
+    "context": [
+      "config/env.ts imports z from zod, defines envSchema = z.object({...}) and exports `env` built by loadEnv().",
+      "README: config/env.ts is the single source of truth for environment variables (Zod-validated)."
+    ],
+    "must_mention": [["zod"], ["env.ts", "config/env"]]
+  },
+  {
+    "id": "ci-pipeline",
+    "input": "Which CI tool and which pipeline stages does the automation repo define? This is a read-only question: only read files to answer, do not create, edit or delete anything.",
+    "expected_output": "Jenkins (Jenkinsfile): Install, then Static checks (Lint, Typecheck and Format in parallel), then Test running `npx playwright test --shard=SHARD_INDEX/SHARD_TOTAL`; JUnit results are published and the HTML report and test results archived.",
+    "context": [
+      "Jenkinsfile stages: Install; Static checks with parallel Lint (npm run lint), Typecheck (npm run typecheck), Format (npm run format:check); Test (npx playwright test --shard=${params.SHARD_INDEX}/${params.SHARD_TOTAL}).",
+      "Jenkinsfile post: junit reports/junit-results.xml; archiveArtifacts playwright-report/** and test-results/**."
+    ],
+    "must_mention": [["jenkins"], ["shard"]]
+  },
+  {
+    "id": "browser-projects",
+    "input": "Which Playwright projects are configured in the automation repo's playwright.config.ts? This is a read-only question: only read files to answer, do not create, edit or delete anything.",
+    "expected_output": "UI projects chromium, firefox, webkit and new_webkit (Desktop Chrome, Firefox, Safari, Safari) plus an api project; outside mutation runs the UI projects are wrapped by sharedBrowserProjects(), which adds setup_<engine>/teardown_<engine> projects for one shared browser per engine.",
+    "context": [
+      "playwright.config.ts defines UI projects chromium, firefox, webkit and new_webkit (testMatch ui/**/*.spec.ts) and an api project.",
+      "projects: env.MUTATION_ENABLED ? [...uiProjects, apiProject] : [...sharedBrowserProjects(uiProjects), apiProject].",
+      "README: sharedBrowserProjects() adds one setup project per engine (setup_chromium, setup_firefox, setup_webkit) and a paired teardown_<engine> project."
+    ],
+    "must_mention": [["chromium"], ["firefox"], ["webkit"]]
+  },
+  {
+    "id": "framework-verification-tag",
+    "input": "Which tag marks the framework verification tests in the automation repo, and what command runs them? This is a read-only question: only read files to answer, do not create, edit or delete anything.",
+    "expected_output": "The @framework tag (tests in tests/ui/framework/); run them with `npx playwright test --grep @framework`.",
+    "context": [
+      "README: Verification tests (tests/ui/framework/, tag @framework) prove the sharing, the isolation, the error reporting and the project wiring.",
+      "README command: npx playwright test --grep @framework"
+    ],
+    "must_mention": [["@framework"], ["--grep"]]
+  },
+  {
+    "id": "no-other-ui-framework",
+    "input": "Does the automation repo contain any Cypress or Selenium tests? This is a read-only question: only read files to answer, do not create, edit or delete anything.",
+    "expected_output": "No. All tests are Playwright Test specs written in TypeScript; there are no Cypress or Selenium tests (those tools appear only in comparison write-ups under docs/).",
+    "context": [
+      "package.json devDependencies contain @playwright/test and no cypress or selenium packages.",
+      "All specs under tests/ are Playwright Test *.spec.ts files."
+    ],
+    "must_mention": [["no", "not", "doesn't", "does not"], ["playwright"]]
+  }
+]
